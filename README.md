@@ -28,6 +28,30 @@
 
 ## 安装
 
+### 方式一：一键安装（推荐）
+
+使用 Skills CLI 直接安装到 Codex（需要 Node.js）：
+
+```bash
+npx skills add https://github.com/121209/stanford-lecture-ppt-skill --agent codex -g -y
+```
+
+这会把 skill 安装到用户级目录 `~/.codex/skills/`（Windows 为 `%USERPROFILE%\.codex\skills\`），对所有项目可用。当前 Skills CLI 需要 Node.js 22.20 或更高版本。安装后请新开一次 Codex 会话；如已在运行，可用 `/skills` 确认是否已发现 `$stanford-lecture-ppt`。
+
+### 方式二：Agent 协助安装
+
+把下面这段话发给 Codex，或任何能执行终端命令的 Agent，让它代为安装：
+
+```text
+请用 Skills CLI 把这个 skill 安装到我的 Codex（需要 Node.js 22.20+）：
+
+npx skills add https://github.com/121209/stanford-lecture-ppt-skill --agent codex -g -y
+
+安装后的目录名应为 stanford-lecture-ppt。如果已有同名目录且包含我的本地修改，不要覆盖。安装完成后请新开一次 Codex 会话，或用 /skills 确认已发现 $stanford-lecture-ppt。
+```
+
+### 方式三：手动安装（备选）
+
 将整个仓库放入个人skills目录，并命名为 `stanford-lecture-ppt`。例如PowerShell：
 
 ```powershell
@@ -40,7 +64,9 @@ macOS / Linux：
 git clone https://github.com/121209/stanford-lecture-ppt-skill.git ~/.codex/skills/stanford-lecture-ppt
 ```
 
-如果已有同名目录，请不要覆盖已有修改。安装后在Codex中调用：
+如果已有同名目录，请不要覆盖已有修改。
+
+安装后在Codex中调用：
 
 ```text
 使用 $stanford-lecture-ppt，依据这些论文和阅读笔记，制作10页、约15分钟的组会汇报。
